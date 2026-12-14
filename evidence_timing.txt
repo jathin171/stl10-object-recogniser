@@ -1,0 +1,2 @@
+Machine: macOS-26.3.1-arm64-arm-64bit-Mach-O | arm | torch 2.15.0 | threads 4
+One prediction on CPU, 50 runs: median 5.5 ms, 95th percentile 5.6 ms, min 5.3 ms

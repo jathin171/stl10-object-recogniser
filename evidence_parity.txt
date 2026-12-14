@@ -1,0 +1,7 @@
+| Input | True class | Top class (notebook) | p (notebook) | Top class (app) | p (app) | Max abs. difference (10 classes) |
+|---|---|---|---|---|---|---|
+| input_0.png | airplane | airplane | 0.9998 | airplane | 0.9998 | 5.3e-11 |
+| input_1.png | cat | cat | 0.9999 | cat | 0.9999 | 2.0e-10 |
+| input_2.png | horse | horse | 0.9928 | horse | 0.9928 | 1.2e-07 |
+
+Worst difference: 1.2e-07 -> PASS (tolerance 1e-3)

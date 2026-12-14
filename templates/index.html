@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STL-10 object recogniser</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <header>
+    <h1>STL-10 object recogniser</h1>
+    <p class="lead">Upload a photo and the model names which of ten object classes it most likely shows, with its confidence.</p>
+  </header>
+
+  <section class="scope" aria-label="What this system is for">
+    <strong>Educational prototype.</strong>
+    It recognises only these ten classes: {{ classes | join(", ") }}.
+    A photo of anything else will still be assigned one of them.
+    It was trained on small 96×96 photos, so it may fail on drawings, close-ups or unusual viewpoints.
+    Do not use it for any real decision.
+  </section>
+
+  <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data" class="upload">
+    <label for="image">Choose an image (JPEG, PNG or WebP, up to {{ max_mb }} MB)</label>
+    <input id="image" name="image" type="file" accept="image/*">
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if error %}
+  <div class="error" role="alert">{{ error }}</div>
+  {% endif %}
+
+  {% if result %}
+  <section class="result" aria-live="polite">
+    <figure>
+      <img src="{{ result.preview }}" alt="The image as the model sees it" width="192" height="192">
+      <figcaption>As the model sees it ({{ info.input_size }}×{{ info.input_size }}).
+        Original: {{ result.original_size[0] }}×{{ result.original_size[1] }}.</figcaption>
+    </figure>
+    <div>
+      <p class="prediction">Prediction: <strong>{{ result.label }}</strong></p>
+      <p class="confidence">Confidence: <strong>{{ "%.1f" | format(100 * result.confidence) }}%</strong></p>
+      {% if result.confidence < low_conf %}
+      <p class="warn">Low confidence: the model is unsure. Treat this prediction with caution.</p>
+      {% endif %}
+      <h2>Top {{ result.top_k | length }}</h2>
+      <ol class="bars">
+        {% for item in result.top_k %}
+        <li>
+          <span class="name">{{ item.label }}</span>
+          <span class="bar"><span style="width: {{ '%.1f' | format(100 * item.probability) }}%"></span></span>
+          <span class="pct">{{ "%.1f" | format(100 * item.probability) }}%</span>
+        </li>
+        {% endfor %}
+      </ol>
+      <details>
+        <summary>All class probabilities</summary>
+        <table>
+          {% for name, p in result.probabilities.items() %}
+          <tr><td>{{ name }}</td><td>{{ "%.4f" | format(p) }}</td></tr>
+          {% endfor %}
+        </table>
+      </details>
+      <p class="timing">CPU time: preprocessing {{ result.preprocess_ms }} ms, model {{ result.model_ms }} ms.</p>
+    </div>
+  </section>
+  {% endif %}
+
+  <footer>
+    <details>
+      <summary>About the model</summary>
+      <table>
+        {% for k, v in info.items() if k not in ("normalisation_mean", "normalisation_std", "mean", "std", "classes") %}
+        <tr><td>{{ k }}</td><td>{{ v }}</td></tr>
+        {% endfor %}
+      </table>
+    </details>
+    <p>CMP020L016 Deep Learning Applications · Project 48 · Runs locally on CPU. Uploaded images are not stored.</p>
+  </footer>
+</main>
+</body>
+</html>

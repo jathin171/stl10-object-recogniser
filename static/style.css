@@ -1,0 +1,30 @@
+:root { --fg: #1d1d1f; --muted: #5f6368; --line: #d9dce1; --accent: #2b5fd9; --warn-bg: #fff4e0; --err-bg: #fde8e8; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg); background: #f7f8fa; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { margin: 0 0 4px; font-size: 28px; }
+h2 { font-size: 16px; margin: 20px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 20px; }
+.scope { background: #eef3ff; border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 15px; }
+.upload { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.upload label { width: 100%; font-weight: 600; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 8px 20px; font-size: 15px; cursor: pointer; }
+.error { background: var(--err-bg); border: 1px solid #f3b4b4; padding: 12px 16px; border-radius: 6px; margin-top: 20px; }
+.result { display: grid; grid-template-columns: 200px 1fr; gap: 24px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-top: 20px; }
+@media (max-width: 560px) { .result { grid-template-columns: 1fr; } }
+figure { margin: 0; }
+figure img { image-rendering: pixelated; border-radius: 4px; border: 1px solid var(--line); }
+figcaption { font-size: 13px; color: var(--muted); }
+.prediction { font-size: 22px; margin: 0; }
+.confidence { margin: 4px 0; }
+.warn { background: var(--warn-bg); padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+.bars { list-style: none; padding: 0; margin: 0; }
+.bars li { display: grid; grid-template-columns: 90px 1fr 56px; gap: 8px; align-items: center; margin: 6px 0; }
+.bar { background: #eceef2; height: 12px; border-radius: 6px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); }
+.pct { text-align: right; font-variant-numeric: tabular-nums; }
+.timing { font-size: 13px; color: var(--muted); }
+details { margin-top: 12px; }
+table { border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+td { padding: 2px 12px 2px 0; vertical-align: top; }
+footer { margin-top: 32px; color: var(--muted); font-size: 13px; }

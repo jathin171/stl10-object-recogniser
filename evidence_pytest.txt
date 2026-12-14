@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- /Users/jathinrao/Downloads/stl10-app/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/jathinrao/Downloads/stl10-app
+collecting ... collected 11 items
+
+tests/test_parity.py::test_parity_with_notebook PASSED                   [  9%]
+tests/test_smoke.py::test_home_page PASSED                               [ 18%]
+tests/test_smoke.py::test_valid_image_returns_probabilities PASSED       [ 27%]
+tests/test_smoke.py::test_html_result_page PASSED                        [ 36%]
+tests/test_smoke.py::test_rgba_and_grayscale_accepted PASSED             [ 45%]
+tests/test_smoke.py::test_jpeg_accepted PASSED                           [ 54%]
+tests/test_smoke.py::test_empty_file_rejected PASSED                     [ 63%]
+tests/test_smoke.py::test_text_file_rejected PASSED                      [ 72%]
+tests/test_smoke.py::test_no_file_rejected PASSED                        [ 81%]
+tests/test_smoke.py::test_html_error_message_shown PASSED                [ 90%]
+tests/test_smoke.py::test_oversized_upload_rejected PASSED               [100%]
+
+============================== 11 passed in 1.70s ==============================

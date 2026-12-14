@@ -1,0 +1,35 @@
+{
+  "weights_file": "model.pt",
+  "architecture": "ResNet-18 encoder (512-d) + linear head (10 classes)",
+  "initialisation": "imagenet",
+  "training_method": "imagenet_lpft",
+  "labels_used": 2000,
+  "seed": 0,
+  "input_size": 96,
+  "normalisation_mean": [
+    0.4390406608581543,
+    0.4258912205696106,
+    0.3838098645210266
+  ],
+  "normalisation_std": [
+    0.2686975598335266,
+    0.26113560795783997,
+    0.26782914996147156
+  ],
+  "normalisation_source": "unlabelled STL-10 training images",
+  "classes": [
+    "airplane",
+    "bird",
+    "car",
+    "cat",
+    "deer",
+    "dog",
+    "horse",
+    "monkey",
+    "ship",
+    "truck"
+  ],
+  "validation_macro_f1": 0.8771693553744715,
+  "licence_status": "UNRESOLVED: see notebook Section 16 and the module leader's guidance",
+  "warning": "Educational prototype. Not for diagnosis, identification or safety-critical decisions."
+}
