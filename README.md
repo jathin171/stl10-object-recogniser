@@ -7,7 +7,7 @@ A Flask web application that classifies a photo into one of ten object classes
 It runs locally on a CPU, without the internet, and loads a model trained in Google Colab.
 **It is an educational prototype, not a system for real decisions.**
 
-- Training notebook (Colab): `[add Colab link]`
+- Training notebook (Colab): `[https://colab.research.google.com/drive/1XKlcV85v5vLtBgw3HIYjq7ii2uvUCM8N?usp=sharing]`
 - Video demonstration: `[add unlisted YouTube link]`
 
 ## Setup and run
@@ -15,8 +15,8 @@ It runs locally on a CPU, without the internet, and loads a model trained in Goo
 Tested with Python 3.13.9 on macOS 26.3.1 (Apple Silicon). Commands for macOS or Linux:
 
 ```bash
-git clone [repository URL]
-cd [repository folder]
+git clone https://github.com/jathin171/stl10-object-recogniser.git
+cd stl10-object-recogniser
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -117,6 +117,7 @@ browser → app.py (Flask routes) → src/inference.py (Predictor) → src/model
 | car | AngMoKio, CC BY-SA 3.0, via Wikimedia Commons ([file](https://commons.wikimedia.org/wiki/File:DTM_Mercedes_W204_DiResta09_amk.jpg)) |
 | monkey | Muhammad Mahdi Karim, GFDL 1.2, via Wikimedia Commons ([file](https://commons.wikimedia.org/wiki/File:Monkey_eating.jpg)) |
 | deer (woodblock print, failure case) | Ohara Koson, public domain, via Wikimedia Commons ([file](https://commons.wikimedia.org/wiki/File:Moon,_deer,_Miyajima_by_Koson.jpg)) |
+| laptop (out-of-scope, predicted truck 97.6%) | Own photo by the author |
 
 ## Credits
 
