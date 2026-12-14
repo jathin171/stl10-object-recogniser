@@ -7,7 +7,7 @@ A Flask web application that classifies a photo into one of ten object classes
 It runs locally on a CPU, without the internet, and loads a model trained in Google Colab.
 **It is an educational prototype, not a system for real decisions.**
 
-- Training notebook (Colab): `[https://colab.research.google.com/drive/1XKlcV85v5vLtBgw3HIYjq7ii2uvUCM8N?usp=sharing]`
+- Training notebook (Colab): [https://colab.research.google.com/drive/1XKlcV85v5vLtBgw3HIYjq7ii2uvUCM8N?usp=sharing]
 - Video demonstration: `[add unlisted YouTube link]`
 
 ## Setup and run
